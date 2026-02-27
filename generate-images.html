@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Placeholder Images</title>
+</head>
+<body>
+    <h1>Generating placeholder images...</h1>
+    <script>
+        // Create images directory and generate placeholder images
+        const images = [
+            { name: 'transformer-power.jpeg', label: 'Power Transformer Tank' },
+            { name: 'transformer-distribution.jpeg', label: 'Distribution Transformer Tank' },
+            { name: 'crgo-cores.jpeg', label: 'CRGO Lamination Cores' },
+            { name: 'facility-overview.jpeg', label: 'Manufacturing Facility' },
+            { name: 'precision-equipment.jpeg', label: 'Precision Equipment' },
+            { name: 'quality-control.jpeg', label: 'Quality Control Lab' }
+        ];
+
+        images.forEach((img, idx) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 800;
+            canvas.height = 600;
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 800, 600);
+            gradient.addColorStop(0, '#1a1a1a');
+            gradient.addColorStop(1, '#2d2d2d');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 800, 600);
+            
+            // Add border
+            ctx.strokeStyle = '#404040';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(3, 3, 794, 594);
+            
+            // Add icon/symbol
+            const icons = ['⚙️', '🔧', '🏭', '📦', '✓', '🔬'];
+            ctx.font = 'bold 120px Arial';
+            ctx.fillStyle = '#737373';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(icons[idx], 400, 250);
+            
+            // Add label
+            ctx.font = 'bold 24px Arial';
+            ctx.fillStyle = '#a3a3a3';
+            ctx.fillText(img.label, 400, 480);
+            
+            // Download
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/jpeg');
+            link.download = img.name;
+            link.click();
+        });
+
+        document.body.innerHTML += '<p>✓ All images downloaded! Save them to /images/ folder.</p>';
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*.psd*.mov*.mp4# Large files!/images/README.md# Except documentation/images/*.webp/images/*.png/images/*.jpeg/images/*.jpg# Images (keep local, don't commit)# ...existing code...
+.vercel
